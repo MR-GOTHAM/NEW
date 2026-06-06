@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEUSBET - FIFA World Cup 2026</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #0a0a0a;
+    color: white;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .hero-bg {
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.85)),
+                url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=2000");
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .glass {
+    backdrop-filter: blur(16px);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .card:hover { 
+    transform: translateY(-8px); 
+    transition: all 0.4s ease; 
+  }
+
+  .mobile-menu {
+    transform: translateY(-100%);
+    transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .mobile-menu.active { transform: translateY(0); }
+
+  .hero-title {
+    font-size: 2.4rem; line-height: 1.05;
+  }
+  @media (min-width: 640px) { .hero-title { font-size: 3.4rem; } }
+  @media (min-width: 768px) { .hero-title { font-size: 5rem; } }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="fixed top-0 left-0 w-full bg-black/95 backdrop-blur-lg border-b border-gray-800 z-50">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-[#00b140] flex items-center justify-center text-black font-bold text-3xl">Z</div>
+        <h1 class="text-2xl font-bold tracking-tighter">ZEUSBET</h1>
+      </div>
+
+      <div class="hidden md:flex gap-8 text-gray-300 font-medium">
+        <a href="#countdown" class="hover:text-white transition">World Cup</a>
+        <a href="#hosts" class="hover:text-white transition">Hosts</a>
+        <a href="#teams" class="hover:text-white transition">Qualified Teams</a>
+        <a href="#history" class="hover:text-white transition">History</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="showLoginModal()" 
+                class="bg-[#00b140] hover:bg-emerald-600 text-black font-bold px-7 py-2.5 rounded-2xl transition text-sm md:text-base hidden sm:block">
+          LOGIN
+        </button>
+        <button id="hamburger" onclick="toggleMobileMenu()" class="md:hidden text-3xl p-2 text-white">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu fixed top-20 left-0 w-full bg-black/98 backdrop-blur-2xl border-t border-gray-800 md:hidden">
+    <div class="flex flex-col py-8 px-6 space-y-6 text-lg font-medium">
+      <a href="#countdown" onclick="toggleMobileMenu()" class="hover:text-[#00b140]">World Cup</a>
+      <a href="#hosts" onclick="toggleMobileMenu()" class="hover:text-[#00b140]">Hosts</a>
+      <a href="#teams" onclick="toggleMobileMenu()" class="hover:text-[#00b140]">Qualified Teams</a>
+      <a href="#history" onclick="toggleMobileMenu()" class="hover:text-[#00b140]">History</a>
+      
+      <button onclick="showLoginModal();toggleMobileMenu()" 
+              class="w-full bg-[#00b140] text-black font-bold py-4 rounded-3xl text-lg mt-4">
+        LOGIN
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-bg pt-20">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 md:py-12">
+    <div class="max-w-4xl">
+      <div class="inline-flex items-center gap-3 glass px-6 py-3 rounded-full mb-8 text-sm font-medium">
+        <span class="w-3 h-3 rounded-full bg-[#00b140] animate-pulse"></span>
+        FIFA WORLD CUP 2026
+      </div>
+
+      <h1 class="hero-title font-black mb-6">
+        48 TEAMS.<br>
+        104 MATCHES.<br>
+        ONE CHAMPION.
+      </h1>
+
+      <p class="text-lg md:text-2xl text-gray-300 mb-10 max-w-2xl">
+        Experience the biggest FIFA World Cup ever hosted by Canada, Mexico and the United States.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-10">
+        <div class="bg-gradient-to-r from-[#00b140] to-emerald-500 rounded-3xl p-8 text-black">
+          <h2 class="text-3xl font-bold mb-2">🎟️ R50 FREE BET VOUCHER</h2>
+          <p class="font-medium">Available to all active users</p>
+        </div>
+        <div class="bg-gradient-to-r from-purple-600 to-violet-600 rounded-3xl p-8 text-white">
+          <div class="flex items-center gap-4">
+            <span class="text-4xl">👥</span>
+            <div>
+              <h2 class="text-2xl font-bold">Invite Friends</h2>
+              <p class="opacity-90">Both get R100 Free Bet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="showLoginModal()" class="bg-white text-black font-bold px-12 py-5 rounded-3xl hover:scale-105 transition text-lg">
+        CLAIM R50 BONUS
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown" class="py-20 bg-[#050505]">
+  <div class="max-w-6xl mx-auto px-5 text-center">
+    <h2 class="text-4xl md:text-5xl font-bold mb-3">WORLD CUP 2026</h2>
+    <p class="text-gray-400 mb-12 text-lg">Countdown to Kickoff</p>
+    <div id="countdown-timer" class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto"></div>
+  </div>
+</section>
+
+<!-- HOST NATIONS -->
+<section id="hosts" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Host Nations</h2>
+    <p class="text-center text-gray-400 mb-12">Three countries. One unforgettable tournament.</p>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="card glass rounded-3xl p-10 text-center">
+        <h3 class="text-7xl mb-4">🇨🇦</h3>
+        <p class="text-2xl font-semibold">Canada</p>
+      </div>
+      <div class="card glass rounded-3xl p-10 text-center">
+        <h3 class="text-7xl mb-4">🇲🇽</h3>
+        <p class="text-2xl font-semibold">Mexico</p>
+      </div>
+      <div class="card glass rounded-3xl p-10 text-center">
+        <h3 class="text-7xl mb-4">🇺🇸</h3>
+        <p class="text-2xl font-semibold">United States</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="py-20 bg-[#050505]">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">Tournament Statistics</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="glass rounded-3xl p-8 text-center">
+        <h3 class="text-5xl md:text-6xl font-bold text-[#00b140]">48</h3>
+        <p class="mt-2 text-gray-400">Teams</p>
+      </div>
+      <div class="glass rounded-3xl p-8 text-center">
+        <h3 class="text-5xl md:text-6xl font-bold text-[#00b140]">104</h3>
+        <p class="mt-2 text-gray-400">Matches</p>
+      </div>
+      <div class="glass rounded-3xl p-8 text-center">
+        <h3 class="text-5xl md:text-6xl font-bold text-[#00b140]">16</h3>
+        <p class="mt-2 text-gray-400">Host Cities</p>
+      </div>
+      <div class="glass rounded-3xl p-8 text-center">
+        <h3 class="text-5xl md:text-6xl font-bold text-[#00b140]">3</h3>
+        <p class="mt-2 text-gray-400">Host Nations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALIFIED TEAMS -->
+<section id="teams" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Qualified Teams</h2>
+    <p class="text-center text-gray-400 mb-16">48 Nations • FIFA World Cup 2026</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+      <div>
+        <h3 class="text-[#00b140] font-bold text-2xl mb-6">🇦🇸 AFC (Asia)</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glass rounded-2xl p-5 text-center">Australia</div>
+          <div class="glass rounded-2xl p-5 text-center">Iran</div>
+          <div class="glass rounded-2xl p-5 text-center">Iraq</div>
+          <div class="glass rounded-2xl p-5 text-center">Japan</div>
+          <div class="glass rounded-2xl p-5 text-center">Jordan</div>
+          <div class="glass rounded-2xl p-5 text-center">Qatar</div>
+          <div class="glass rounded-2xl p-5 text-center">Saudi Arabia</div>
+          <div class="glass rounded-2xl p-5 text-center">South Korea</div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-[#00b140] font-bold text-2xl mb-6">🇿🇦 CAF (Africa)</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glass rounded-2xl p-5 text-center">Algeria</div>
+          <div class="glass rounded-2xl p-5 text-center">Egypt</div>
+          <div class="glass rounded-2xl p-5 text-center">Ghana</div>
+          <div class="glass rounded-2xl p-5 text-center">Ivory Coast</div>
+          <div class="glass rounded-2xl p-5 text-center">Morocco</div>
+          <div class="glass rounded-2xl p-5 text-center">Senegal</div>
+          <div class="glass rounded-2xl p-5 text-center">South Africa</div>
+          <div class="glass rounded-2xl p-5 text-center">Tunisia</div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-[#00b140] font-bold text-2xl mb-6">🌍 CONMEBOL & UEFA</h3>
+        <div class="mb-10">
+          <p class="text-[#00b140] mb-4 font-medium">CONMEBOL (South America)</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass rounded-2xl p-5 text-center">Argentina</div>
+            <div class="glass rounded-2xl p-5 text-center">Brazil</div>
+            <div class="glass rounded-2xl p-5 text-center">Colombia</div>
+            <div class="glass rounded-2xl p-5 text-center">Uruguay</div>
+          </div>
+        </div>
+        <div class="mb-10">
+          <p class="text-[#00b140] mb-4 font-medium">UEFA (Europe)</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass rounded-2xl p-5 text-center">England</div>
+            <div class="glass rounded-2xl p-5 text-center">France</div>
+            <div class="glass rounded-2xl p-5 text-center">Germany</div>
+            <div class="glass rounded-2xl p-5 text-center">Spain</div>
+            <div class="glass rounded-2xl p-5 text-center">Portugal</div>
+            <div class="glass rounded-2xl p-5 text-center">Netherlands</div>
+          </div>
+        </div>
+        <div>
+          <p class="text-[#00b140] mb-4 font-medium">Host Nations</p>
+          <div class="flex flex-wrap gap-4">
+            <div class="glass rounded-2xl px-8 py-4">🇨🇦 Canada</div>
+            <div class="glass rounded-2xl px-8 py-4">🇲🇽 Mexico</div>
+            <div class="glass rounded-2xl px-8 py-4">🇺🇸 USA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="py-20 bg-[#050505]">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">World Cup History</h2>
+    <p class="text-center text-gray-400 mb-16">The Greatest Show on Earth Since 1930</p>
+
+    <div class="grid md:grid-cols-2 gap-12">
+      <div>
+        <h3 class="text-2xl font-bold text-[#00b140] mb-6 flex items-center gap-3">
+          <i class="fas fa-trophy"></i> Past Champions
+        </h3>
+        <div class="space-y-4">
+          <div class="glass rounded-2xl p-5 flex justify-between items-center">
+            <div><span class="font-bold">Brazil</span> <span class="text-gray-400">(5 titles)</span></div>
+            <span class="text-sm text-gray-400">1958, 62, 70, 94, 02</span>
+          </div>
+          <div class="glass rounded-2xl p-5 flex justify-between items-center">
+            <div><span class="font-bold">Germany</span> <span class="text-gray-400">(4 titles)</span></div>
+            <span class="text-sm text-gray-400">1954, 74, 90, 14</span>
+          </div>
+          <div class="glass rounded-2xl p-5 flex justify-between items-center">
+            <div><span class="font-bold">Italy</span> <span class="text-gray-400">(4 titles)</span></div>
+            <span class="text-sm text-gray-400">1934, 38, 82, 06</span>
+          </div>
+          <div class="glass rounded-2xl p-5 flex justify-between items-center">
+            <div><span class="font-bold">Argentina</span> <span class="text-gray-400">(3 titles)</span></div>
+            <span class="text-sm text-gray-400">1978, 86, 22</span>
+          </div>
+          <div class="glass rounded-2xl p-5 flex justify-between items-center">
+            <div><span class="font-bold">France</span> <span class="text-gray-400">(2 titles)</span></div>
+            <span class="text-sm text-gray-400">1998, 2018</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-2xl font-bold text-[#00b140] mb-6">Legendary Moments</h3>
+        <div class="space-y-6">
+          <div class="flex gap-4">
+            <div class="w-12 h-12 bg-yellow-500/10 rounded-xl flex items-center justify-center text-2xl">🇧🇷</div>
+            <div>
+              <p class="font-semibold">1958 – Pelé's First Magic</p>
+              <p class="text-sm text-gray-400">17-year-old Pelé wins the World Cup with Brazil</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center text-2xl">🇦🇷</div>
+            <div>
+              <p class="font-semibold">1986 – Maradona's Masterclass</p>
+              <p class="text-sm text-gray-400">"Hand of God" + Goal of the Century vs England</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center text-2xl">🇿🇦</div>
+            <div>
+              <p class="font-semibold">2010 – First African Host</p>
+              <p class="text-sm text-gray-400">South Africa hosts a memorable tournament</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-2xl">🇦🇷</div>
+            <div>
+              <p class="font-semibold">2022 – Messi’s Destiny</p>
+              <p class="text-sm text-gray-400">Argentina wins after 36 years</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-gray-800 py-12 bg-black">
+  <div class="max-w-7xl mx-auto px-5 text-center">
+    <h2 class="text-3xl font-bold mb-4">ZEUSBET</h2>
+    <p class="text-gray-500 text-sm">18+ Only • Gamble Responsibly</p>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div id="login-modal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-[100] px-4">
+  <div class="glass w-full max-w-[380px] mx-auto rounded-3xl p-8 relative">
+    <button onclick="hideLoginModal()" class="absolute top-6 right-6 text-3xl text-gray-400 hover:text-white">×</button>
+
+    <div class="text-center mb-8">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-[#00b140] flex items-center justify-center text-4xl mb-4">Z</div>
+      <h2 class="text-3xl font-bold">Welcome Back</h2>
+      <p class="text-gray-400 mt-2">Sign in to continue</p>
+    </div>
+
+    <div id="login-error" class="hidden bg-red-500/10 border border-red-500 text-red-400 text-sm p-4 rounded-2xl mb-6"></div>
+    <div id="login-loading" class="hidden text-center py-12">
+      <div class="flex justify-center mb-6">
+        <i class="fas fa-spinner fa-spin text-6xl text-[#00b140]"></i>
+      </div>
+      <h3 class="text-xl font-semibold mb-3">Processing Login...</h3>
+      <p class="text-gray-400">Please wait while we verify your credentials.</p>
+    </div>
+
+    <div id="login-success" class="hidden bg-green-500/10 border border-green-500 text-green-400 text-sm p-4 rounded-2xl mb-6"></div>
+
+    <div id="login-form">
+      <div class="mb-6">
+        <label class="block text-sm text-gray-400 mb-2">Phone Number <span class="text-red-500">*</span></label>
+        <div class="flex">
+          <div class="bg-gray-900 border border-gray-700 rounded-l-2xl px-5 flex items-center text-[#00b140]">+27</div>
+          <input id="login-phone" type="tel" placeholder="712345678" maxlength="10"
+                 class="flex-1 bg-gray-900 border border-gray-700 focus:border-[#00b140] rounded-r-2xl px-6 py-4 outline-none">
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <label class="block text-sm text-gray-400 mb-2">Password <span class="text-red-500">*</span></label>
+        <div class="relative">
+          <input id="login-password" type="password" placeholder="Enter your password"
+                 class="w-full bg-gray-900 border border-gray-700 focus:border-[#00b140] rounded-2xl px-6 py-4 outline-none">
+          <button type="button" id="toggle-password" onclick="togglePasswordVisibility()"
+                  class="absolute right-6 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xl">
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <button onclick="startLongLogin()" class="w-full bg-[#00b140] hover:bg-emerald-600 text-black font-bold py-5 rounded-3xl transition text-lg">
+        LOGIN
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Countdown
+function startCountdown() {
+  const timer = document.getElementById('countdown-timer');
+  const target = new Date("June 11, 2026 00:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = target - now;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+    timer.innerHTML = `
+      <div class="glass rounded-3xl p-5 text-center"><h3 class="text-3xl font-bold text-[#00b140]">${days}</h3><p class="text-sm text-gray-400">Days</p></div>
+      <div class="glass rounded-3xl p-5 text-center"><h3 class="text-3xl font-bold text-[#00b140]">${hours}</h3><p class="text-sm text-gray-400">Hours</p></div>
+      <div class="glass rounded-3xl p-5 text-center"><h3 class="text-3xl font-bold text-[#00b140]">${minutes}</h3><p class="text-sm text-gray-400">Minutes</p></div>
+      <div class="glass rounded-3xl p-5 text-center"><h3 class="text-3xl font-bold text-[#00b140]">${seconds}</h3><p class="text-sm text-gray-400">Seconds</p></div>
+    `;
+  }, 1000);
+}
+
+// Mobile Menu
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const hamburger = document.getElementById('hamburger');
+  menu.classList.toggle('active');
+  hamburger.innerHTML = menu.classList.contains('active') ? `<i class="fas fa-times"></i>` : `<i class="fas fa-bars"></i>`;
+}
+
+// Login Functions
+let loginInterval;
+
+function startLongLogin() {
+  const phone = document.getElementById('login-phone').value.trim();
+  const password = document.getElementById('login-password').value.trim();
+  const errorDiv = document.getElementById('login-error');
+  const loadingDiv = document.getElementById('login-loading');
+  const formDiv = document.getElementById('login-form');
+
+  errorDiv.classList.add('hidden');
+  if (!phone || !password) {
+    errorDiv.textContent = "Phone number and password are required";
+    errorDiv.classList.remove('hidden');
+    return;
+  }
+
+  formDiv.classList.add('hidden');
+  loadingDiv.classList.remove('hidden');
+
+  let timeLeft = 360;
+  loginInterval = setInterval(() => {
+    timeLeft--;
+    if (timeLeft <= 0) {
+      clearInterval(loginInterval);
+      completeLogin();
+    }
+  }, 1000);
+}
+
+function completeLogin() {
+  const loadingDiv = document.getElementById('login-loading');
+  const successDiv = document.getElementById('login-success');
+  loadingDiv.classList.add('hidden');
+  successDiv.innerHTML = `<strong>✅ Login Successful!</strong><br><br>Welcome to ZEUSBET.`;
+  successDiv.classList.remove('hidden');
+
+  setTimeout(() => {
+    hideLoginModal();
+    alert("🎉 Login Completed Successfully! (Demo)");
+  }, 1500);
+}
+
+function togglePasswordVisibility() {
+  const pass = document.getElementById('login-password');
+  const btn = document.getElementById('toggle-password');
+  if (pass.type === "password") {
+    pass.type = "text";
+    btn.textContent = "🙈";
+  } else {
+    pass.type = "password";
+    btn.textContent = "👁️";
+  }
+}
+
+function showLoginModal() {
+  document.getElementById('login-modal').classList.remove('hidden');
+  document.getElementById('login-error').classList.add('hidden');
+  document.getElementById('login-loading').classList.add('hidden');
+  document.getElementById('login-success').classList.add('hidden');
+  document.getElementById('login-form').classList.remove('hidden');
+}
+
+function hideLoginModal() {
+  document.getElementById('login-modal').classList.add('hidden');
+  if (loginInterval) clearInterval(loginInterval);
+}
+
+// Initialize
+document.addEventListener("DOMContentLoaded", startCountdown);
+</script>
+</body>
+</html>
